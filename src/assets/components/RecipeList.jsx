@@ -11,6 +11,15 @@ function RecipeList({ recipes, onDeleteRecipe }) {
       <div className="recipe-list-container">
         {recipes.map((recipe) => (
           <div key={recipe.id} className="recipe-card">
+            {/* Display Image if it exists */}
+            {recipe.image && (
+              <img
+                src={recipe.image}
+                alt={recipe.name}
+                className="recipe-image"
+              />
+            )}
+
             <div className="recipe-header">
               <h3>{recipe.name}</h3>
               <button

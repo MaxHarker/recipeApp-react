@@ -106,3 +106,38 @@ form button:disabled {
 .ingredient-list button:hover {
   background: #dc2626;
 }
+
+/* Hide the native file input */
+.hidden-file-input {
+  display: none;
+}
+
+/* Wrapper for button + optional filename */
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+/* Custom styled button */
+.custom-file-button {
+  padding: 0.5rem 1rem;
+  background-color: #10b981; /* green */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.custom-file-button:hover {
+  background-color: #059669;
+}
+
+/* Optional filename display */
+.file-name {
+  font-size: 0.9rem;
+  color: #f3f4f6;
+}

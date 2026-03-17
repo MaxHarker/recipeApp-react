@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "./RecipeForm.css";
 import useHttp from "../hooks/useHttp";
 
@@ -7,6 +7,9 @@ function RecipeForm({ onAddRecipe }) {
   const [ingredientInput, setIngredientInput] = useState("");
   const [ingredients, setIngredients] = useState([]);
   const [directions, setDirections] = useState("");
+  const [image, setImage] = useState(null);
+
+  const fileInputRef = useRef();
 
   const { isLoading, error, sendRequest: sendRecipeRequest } = useHttp();
 
@@ -21,9 +24,20 @@ function RecipeForm({ onAddRecipe }) {
     setIngredients((prev) => prev.filter((_, i) => i !== index));
   };
 
+  const imageChangeHandler = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImage(reader.result); // Base64 string
+    };
+    reader.readAsDataURL(file);
+  };
+
   const submitHandler = (event) => {
     event.preventDefault();
-    const recipeData = { name, ingredients, directions };
+    const recipeData = { name, ingredients, directions, image };
 
     const applyData = () => {
       alert("Recipe saved!");
@@ -31,6 +45,8 @@ function RecipeForm({ onAddRecipe }) {
       setIngredients([]);
       setIngredientInput("");
       setDirections("");
+      setImage(null);
+      if (fileInputRef.current) fileInputRef.current.value = ""; // <-- clear the file input
       if (onAddRecipe) onAddRecipe();
     };
 
@@ -97,6 +113,28 @@ function RecipeForm({ onAddRecipe }) {
       <div className="form-group">
         <label>Directions</label>
         <textarea value={directions} onChange={(e) => setDirections(e.target.value)} required />
+      </div>
+
+      {/* Image */}
+      <div className="form-group">
+        <label>Recipe Image (optional)</label>
+        <div className="file-input-wrapper">
+          <button
+            type="button"
+            className="custom-file-button"
+            onClick={() => fileInputRef.current.click()}
+          >
+            {image ? "Change Image" : "Choose Image"}
+          </button>
+          <span className="file-name">{image && "Selected"}</span>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={imageChangeHandler}
+            ref={fileInputRef}
+            className="hidden-file-input"
+          />
+        </div>
       </div>
 
       {/* Submit */}
